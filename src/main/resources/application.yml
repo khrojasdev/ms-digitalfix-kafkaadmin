@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: ms-digitalfix-kafkaadmin
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id: ms-digitalfix-kafkaadmin
+    admin:
+      # El servicio arranca aunque Kafka no este; cada llamada informa el error.
+      fail-fast: false
+      properties:
+        request.timeout.ms: 10000
+        default.api.timeout.ms: 15000
+
+kafkaadmin:
+  # Cuanto se espera a Kafka en cada operacion antes de responder 502.
+  timeout-ms: 15000
+  # Topicos de la solucion: se pueden ver y ajustar, pero no borrar por la API
+  # (los servicios dejarian de funcionar). Los internos de Kafka (los que
+  # empiezan con "_") tampoco.
+  protegidos:
+    - digitalfix.ordenes.actividad
+    - digitalfix.sla.alertas
+    - digitalfix.ordenes.actividad.DLT
+    - digitalfix.sla.alertas.DLT
+  # Configuraciones de topico que se pueden fijar al crear o modificar.
+  configuraciones-permitidas:
+    - cleanup.policy
+    - retention.ms
+    - retention.bytes
+    - min.insync.replicas
+    - segment.ms
+    - segment.bytes
+    - max.message.bytes
+    - compression.type
+    - delete.retention.ms
+    - min.compaction.lag.ms
+    - max.compaction.lag.ms
+    - min.cleanable.dirty.ratio
+  limites:
+    particiones-maximas: 50
+
+server:
+  port: ${PUERTO:8089}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"

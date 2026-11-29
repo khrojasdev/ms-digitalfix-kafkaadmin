@@ -66,7 +66,7 @@ replicas que brokers, que `min.insync.replicas` no supere las replicas, que
 |---|---|---|---|---|---|---|
 | `digitalfix.ordenes.actividad` | 3 | 3 | delete | 7 dias | workorders | report (`report-tiempo-real`), BFF (`bff-panel-<host>`) |
 | `digitalfix.sla.alertas` | 3 | 3 | compact,delete | 30 dias | report | notify (`notify-avisos-sla`), BFF |
-| `*.DLT` | 3 | 3 | delete | 28 / 30 dias | report, notify | revision manual en Kafka UI |
+| `*.DLT` | 3 | 3 | delete | 14 dias | report, notify | revision manual en Kafka UI |
 
 Todos con `min.insync.replicas=2`: con `acks=all`, una escritura se confirma cuando
 dos de las tres replicas la tienen, asi el cluster sigue aceptando mensajes con un
